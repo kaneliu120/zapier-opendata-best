@@ -179,6 +179,13 @@ describe('collect rows', () => {
     ).rejects.toThrow(/Balance too low\. Top up your OpenData Best AI wallet at https:\/\/shop\.opendata\.best\/pages\/account\/ai\. Nothing was charged\./);
   });
 
+  it('explains source failures without a body', async () => {
+    nock(API).post('/s/jobs-one/v1/search').query(true).reply(502, 'Bad Gateway');
+    await expect(
+      appTester(App.creates.collect_rows.operation.perform, { authData, inputData: { site: 'jobs-one', endpoint: 'search', arg__query: 'x' } })
+    ).rejects.toThrow(/could not complete this request \(HTTP 502\)\. Source errors and timeouts are never charged/);
+  });
+
   it('passes input errors through', async () => {
     nock(API).post('/s/jobs-one/v1/search').query(true).reply(422, { error: { code: 'missing_target', message: 'Set query.', charged: false } });
     await expect(
