@@ -28,12 +28,12 @@ asks for it.
 
 ## Pricing
 
-Each delivered row is charged to your prepaid OpenData Best AI wallet at the price shown in the
+Each delivered row is charged to your prepaid OpenData balance at the price shown in the
 catalog. Every Collect Rows run starts a new collection job and is charged for the rows it
 delivers, so a Zap that runs Collect Rows on a schedule (for example with Schedule by Zapier) is
 charged on every run; set Max Rows to what you need. Zero-row results, input errors, source errors and timeouts are never charged. If a job
-stops partway, you pay only for the rows already delivered. The AI wallet is separate from the shop
-balance used for data file orders. The number of sources changes over time; the live list is at
+stops partway, you pay only for the rows already delivered. The same balance pays for data file
+orders in the shop; top it up on the [Balance page](https://shop.opendata.best/pages/account/balance). The number of sources changes over time; the live list is at
 <https://ai.opendata.best/packs>.
 
 ## Development

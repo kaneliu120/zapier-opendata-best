@@ -18,7 +18,7 @@ module.exports = {
       label: 'API Key',
       type: 'password',
       required: true,
-      helpText: `Create an API key (it starts with \`odk_\`) on the [OpenData Best API keys page](${KEYS_URL}). Rows you collect are charged to the AI wallet of that account.`,
+      helpText: `Create an API key (it starts with \`odk_\`) on the [OpenData Best API keys page](${KEYS_URL}). Rows you collect are charged to the OpenData balance of that account.`,
     },
   ],
   test,

@@ -170,15 +170,23 @@ describe('collect rows', () => {
     expect(out).toMatchObject({ rowCount: 0, rowsBilled: 0, chargedUsd: 0, rows: [] });
   });
 
-  it('points to the top-up page when the wallet is too low', async () => {
+  it('points to the Balance page when the balance is too low', async () => {
     nock(API).post('/s/jobs-one/v1/search').query(true).reply(402, {
-      error: { code: 'insufficient_balance', message: 'Balance too low.', topUpUrl: 'https://shop.opendata.best/pages/account/ai', charged: false },
+      error: { code: 'insufficient_balance', message: 'Balance too low.', topUpUrl: 'https://shop.opendata.best/pages/account/balance', charged: false },
     });
     await expect(
       appTester(App.creates.collect_rows.operation.perform, { authData, inputData: { site: 'jobs-one', endpoint: 'search', arg__query: 'x' } })
-    ).rejects.toThrow(/Balance too low\. Top up your OpenData Best AI wallet at https:\/\/shop\.opendata\.best\/pages\/account\/ai\. Nothing was charged\./);
+    ).rejects.toThrow(/Balance too low\. Top up your OpenData balance at https:\/\/shop\.opendata\.best\/pages\/account\/balance\. Nothing was charged\./);
   });
 
+  it('keeps the service 402 message when it already has the link and the no-charge note', async () => {
+    const live = 'Not enough OpenData balance for this job. Nothing was charged. Top up at https://shop.opendata.best/pages/account/balance or ask for fewer rows (a smaller maxResults).';
+    nock(API).post('/s/jobs-one/v1/search').query(true).reply(402, {
+      error: { code: 'insufficient_balance', message: live, topUpUrl: 'https://shop.opendata.best/pages/account/balance', charged: false },
+    });
+    const err = await appTester(App.creates.collect_rows.operation.perform, { authData, inputData: { site: 'jobs-one', endpoint: 'search', arg__query: 'x' } }).catch((e) => e);
+    expect(JSON.parse(err.message).message).toBe(live);
+  });
   it('explains source failures without a body', async () => {
     nock(API).post('/s/jobs-one/v1/search').query(true).reply(502, 'Bad Gateway');
     await expect(

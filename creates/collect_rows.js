@@ -43,7 +43,7 @@ module.exports = {
   display: {
     label: 'Collect Rows',
     description:
-      'Collects rows of structured public web data from one data source. Every run starts a new collection job and each delivered row is charged to your AI wallet.',
+      'Collects rows of structured public web data from one data source. Every run starts a new collection job and each delivered row is charged to your OpenData balance.',
   },
   operation: {
     inputFields: [
