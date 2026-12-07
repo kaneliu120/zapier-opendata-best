@@ -43,7 +43,7 @@ module.exports = {
   display: {
     label: 'Collect Rows',
     description:
-      'Collects rows of structured public web data from one data source. Each delivered row is charged to your AI wallet.',
+      'Collects rows of structured public web data from one data source. Every run starts a new collection job and each delivered row is charged to your AI wallet.',
   },
   operation: {
     inputFields: [
@@ -78,7 +78,7 @@ module.exports = {
         type: 'integer',
         required: false,
         default: '5',
-        helpText: `Most rows to collect in this run, 1 to ${MAX_ROWS_PER_CALL}. Each delivered row is charged at the source's price. Zero-row results, input errors, source errors and timeouts are never charged.`,
+        helpText: `Most rows to collect in this run, 1 to ${MAX_ROWS_PER_CALL}. Each delivered row is charged at the source's price. Every run of this step starts a new collection job, so a Zap that runs on a schedule is charged on every run. Zero-row results, input errors, source errors and timeouts are never charged.`,
       },
     ],
     perform,

@@ -16,6 +16,8 @@ module.exports = {
   version,
   platformVersion,
   authentication,
+  // Blank inputs are dropped in lib/api.js; values reach perform exactly as the user mapped them.
+  flags: { cleanInputData: false },
   beforeRequest: [addApiKey],
   afterResponse: [handleErrors],
   triggers: {
