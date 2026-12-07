@@ -1,0 +1,28 @@
+{
+  "name": "zapier-opendata-best",
+  "version": "1.0.0",
+  "description": "Zapier integration for OpenData Best, a structured public web data API billed per delivered row",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaneliu120/zapier-opendata-best.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "jest"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  },
+  "dependencies": {
+    "zapier-platform-core": "19.3.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nock": "^14.0.0"
+  }
+}
