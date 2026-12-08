@@ -21,7 +21,7 @@ module.exports = {
   noun: 'Data Source',
   display: {
     label: 'New Data Source',
-    description: 'Triggers when a data source is added to the OpenData Best catalog.',
+    description: 'Triggers when a data source is added to the OpenData Shop catalog.',
   },
   operation: {
     inputFields: [

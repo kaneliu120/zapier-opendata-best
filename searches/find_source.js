@@ -25,7 +25,7 @@ module.exports = {
   noun: 'Data Source',
   display: {
     label: 'Find Data Source',
-    description: 'Finds a data source in the OpenData Best catalog by a category or source word. Free.',
+    description: 'Finds a data source in the OpenData Shop catalog by a category or source word. Free.',
   },
   operation: {
     inputFields: [

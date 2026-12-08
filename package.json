@@ -1,7 +1,7 @@
 {
   "name": "zapier-opendata-best",
-  "version": "1.0.1",
-  "description": "Zapier integration for OpenData Best, a structured public web data API billed per delivered row",
+  "version": "1.0.2",
+  "description": "Zapier integration for OpenData Shop, a structured public web data API billed per delivered row",
   "main": "index.js",
   "license": "MIT",
   "private": true,
