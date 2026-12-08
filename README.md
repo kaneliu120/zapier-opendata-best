@@ -1,6 +1,6 @@
-# OpenData Best for Zapier
+# OpenData Shop for Zapier
 
-Zapier integration for [OpenData Best](https://shop.opendata.best), a structured public web data
+Zapier integration for [OpenData Shop](https://shop.opendata.best), a structured public web data
 API. Find a data source in the catalog and collect rows from it (product prices, marketplace and
 property listings, hotel rates, job postings, business directory records), one entity per row.
 
@@ -23,7 +23,7 @@ running, the step returns its **Job ID** with `done: false`; add a Delay step an
 ## Connect
 
 Create an API key (it starts with `odk_`) on the
-[OpenData Best API keys page](https://shop.opendata.best/pages/account/ai) and paste it when Zapier
+[OpenData Shop API keys page](https://shop.opendata.best/pages/account/ai) and paste it when Zapier
 asks for it.
 
 ## Pricing
